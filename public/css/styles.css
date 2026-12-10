@@ -1,5 +1,9 @@
 /* Calico Media marketing site */
 
+.contact-honeypot {
+  display: none;
+}
+
 :root {
   --ink: #1f1a17;
   --ink-soft: #5b524c;

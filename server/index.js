@@ -10,6 +10,15 @@ app.use(express.urlencoded({ extended: false }));
 app.use(express.static(path.join(__dirname, '..', 'public'), { extensions: ['html'] }));
 
 app.post('/contact', (req, res) => {
+  const { website, formLoadedAt } =req.body || {};
+
+  const honeypotFilled = website !== undefined && website !== '';
+  const validTimestamp = Number.isSafeInteger(formLoadedAt) && formLoadedAt > 0;
+  const elapsedMs = Date.now() - formLoadedAt;
+
+  if (honeypotFilled || !validTimestamp || elapsedMs < 3000) {
+    return res.json({ ok: true });
+  }
   const name = (req.body.name || '').trim();
   const email = (req.body.email || '').trim();
   const message = (req.body.message || '').trim();
